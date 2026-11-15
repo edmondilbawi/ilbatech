@@ -16,7 +16,7 @@ This inventory defines the intended destination and business purpose of the webs
 | Mobile menu summary | Toggle navigation menu | Opens/closes mobile navigation | Make all primary routes available on small screens | Implemented |
 | Footer Explore links | Services / Work / Solutions / About / Contact | Corresponding top-level routes | Provide recovery and onward navigation, including supporting Solutions content | Implemented |
 | Footer service links | Four service families | Corresponding service detail routes | Continue into a relevant capability area | Implemented |
-| Footer email | edmondilbawi@gmail.com | `mailto:` action | Provide a direct contact fallback | Implemented |
+| Footer email | ilbatech.official@gmail.com | `mailto:` action | Provide a direct contact fallback | Implemented |
 | Footer WhatsApp | +961 81 958 984 | `https://wa.me/96181958984` | Provide a direct messaging path | Implemented |
 | Footer utility | Back to top | Current page `#top` | Return to the header without a reload | Implemented |
 

@@ -9,7 +9,7 @@ export const SITE = {
   },
   description:
     "ILBATECH builds websites, custom business systems, mobile apps, and automation around the way each business works.",
-  email: "edmondilbawi@gmail.com",
+  email: "ilbatech.official@gmail.com",
   phoneDisplay: "+961 81 958 984",
   whatsappDigits: WHATSAPP_DIGITS,
   whatsappUrl: `https://wa.me/${WHATSAPP_DIGITS}`,
