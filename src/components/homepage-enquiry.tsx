@@ -21,32 +21,28 @@ import {
   GOOGLE_FORM_TRANSPORT,
   useGoogleFormSubmission,
 } from "@/components/google-form-submission";
+import {
+  HOMEPAGE_PROCESS_OPTIONS,
+  HOMEPAGE_SOLUTIONS,
+  prepareHomepageEnquirySubmission,
+  type HomepageEnquiryAnswers,
+} from "@/components/homepage-enquiry-submission";
 import styles from "@/app/home.module.css";
 
-type EnquiryAnswers = {
-  solution: string;
-  process: string;
-  details: string;
-  name: string;
-  email: string;
-};
-
-const INITIAL_ANSWERS: EnquiryAnswers = { solution: "", process: "", details: "", name: "", email: "" };
-const SOLUTIONS = [
-  { label: "A personal or business portfolio.", service: "Website Development", icon: PanelsTopLeft },
-  { label: "A website.", service: "Website Development", icon: Globe2 },
-  { label: "A custom business system.", service: "Not sure, I need advice", icon: LayoutDashboard },
-  { label: "A mobile app.", service: "Mobile Application", icon: Smartphone },
-  { label: "AI & Automation.", service: "AI & Task Automation", icon: Workflow },
-  { label: "I'm not sure yet.", service: "Not sure, I need advice", icon: Compass },
+const INITIAL_ANSWERS: HomepageEnquiryAnswers = { solution: "", process: "", details: "", name: "", email: "" };
+const SOLUTION_ICONS = [
+  PanelsTopLeft,
+  Globe2,
+  LayoutDashboard,
+  Smartphone,
+  Workflow,
+  Compass,
 ] as const;
-
-const PROCESS_OPTIONS = [
-  "I'm exploring my options.",
-  "I have a general direction.",
-  "I know what I need.",
-  "I'm ready to get started.",
-] as const;
+const SOLUTIONS = HOMEPAGE_SOLUTIONS.map((option, index) => ({
+  ...option,
+  icon: SOLUTION_ICONS[index],
+}));
+const PROCESS_OPTIONS = HOMEPAGE_PROCESS_OPTIONS;
 
 const QUESTIONS = [
   { title: "What kind of solution are you looking for?", text: "Choose the option closest to what you have in mind." },
@@ -83,20 +79,20 @@ const emailIsValid = (email: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.
 
 export function HomepageEnquiry() {
   const [step, setStep] = useState(0);
-  const [answers, setAnswers] = useState<EnquiryAnswers>(INITIAL_ANSWERS);
+  const [answers, setAnswers] =
+    useState<HomepageEnquiryAnswers>(INITIAL_ANSWERS);
   const [faqOpen, setFaqOpen] = useState(false);
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
-  const honeypotRef = useRef<HTMLInputElement>(null);
+  const emailRef = useRef<HTMLInputElement>(null);
   const {
     status,
     startSubmission,
-    finishSubmission,
     failSubmission,
     handleIframeLoad,
     clearSubmissionError,
   } = useGoogleFormSubmission();
 
-  const updateAnswer = (field: keyof EnquiryAnswers, value: string) => {
+  const updateAnswer = (field: keyof HomepageEnquiryAnswers, value: string) => {
     setAnswers((current) => ({ ...current, [field]: value }));
     clearSubmissionError();
   };
@@ -109,25 +105,34 @@ export function HomepageEnquiry() {
     emailIsValid(answers.email),
   ][step];
 
-  const selectedService = SOLUTIONS.find((option) => option.label === answers.solution)?.service ?? "Not sure, I need advice";
-  const projectSummary = `Process stage: ${answers.process}\n\nProject idea or challenge: ${answers.details.trim()}`;
+  const preparedSubmission = prepareHomepageEnquirySubmission(answers);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    if (!emailIsValid(answers.email)) {
+    const form = event.currentTarget;
+    const submission = prepareHomepageEnquirySubmission({
+      ...answers,
+      email: emailRef.current?.value ?? answers.email,
+    });
+
+    if (!form.checkValidity() || !submission) {
       event.preventDefault();
+      form.reportValidity();
       return;
     }
 
-    if (honeypotRef.current?.value.trim()) {
-      event.preventDefault();
-      finishSubmission();
-      return;
+    for (const [name, value] of Object.entries(submission.fields)) {
+      const field = form.elements.namedItem(name);
+      if (!(field instanceof HTMLInputElement)) {
+        event.preventDefault();
+        return;
+      }
+      field.value = value;
     }
 
     if (!startSubmission()) event.preventDefault();
   };
 
-  const firstName = answers.name.trim().split(/\s+/)[0] || "there";
+  const firstName = preparedSubmission?.firstName ?? "there";
 
   return (
     <section className={styles.enquiry} aria-labelledby="enquiry-title">
@@ -228,7 +233,7 @@ export function HomepageEnquiry() {
               {step === 4 ? (
                 <label className={styles.enquiryField}>
                   <span>Email address</span>
-                  <input value={answers.email} onChange={(event) => updateAnswer("email", event.target.value)} type="email" inputMode="email" autoComplete="email" aria-invalid={answers.email.length > 0 && !emailIsValid(answers.email)} required autoFocus />
+                  <input ref={emailRef} value={answers.email} onChange={(event) => updateAnswer("email", event.target.value)} type="email" inputMode="email" autoComplete="email" aria-invalid={answers.email.length > 0 && !emailIsValid(answers.email)} required autoFocus />
                   {answers.email.length > 0 && !emailIsValid(answers.email) ? <small>Enter a valid email address.</small> : null}
                 </label>
               ) : null}
@@ -248,13 +253,9 @@ export function HomepageEnquiry() {
             </div>
           )}
 
-          <input type="hidden" name={GOOGLE_FORM.fields.fullName.entryId} value={answers.name} />
-          <input type="hidden" name={GOOGLE_FORM.fields.email.entryId} value={answers.email} />
-          <input type="hidden" name={GOOGLE_FORM.fields.company.entryId} value="Homepage enquiry" />
-          <input type="hidden" name={GOOGLE_FORM.fields.service.entryId} value={selectedService} />
-          <input type="hidden" name={GOOGLE_FORM.fields.project.entryId} value={projectSummary} />
-          <input type="hidden" name={GOOGLE_FORM.fields.additional.entryId} value={`Selected solution: ${answers.solution}`} />
-          <label className={styles.honeypot} aria-hidden="true">Leave this field empty<input ref={honeypotRef} type="text" tabIndex={-1} autoComplete="off" /></label>
+          {Object.values(GOOGLE_FORM.fields).map((field) => (
+            <input key={field.entryId} type="hidden" name={field.entryId} />
+          ))}
         </form>
 
         <iframe className={styles.submissionFrame} name={GOOGLE_FORM.target} src="about:blank" title="Homepage enquiry submission response" tabIndex={-1} aria-hidden="true" onLoad={handleIframeLoad} onError={failSubmission} />
