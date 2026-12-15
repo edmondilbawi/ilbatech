@@ -105,14 +105,20 @@ export function HomepageEnquiry() {
     emailIsValid(answers.email),
   ][step];
 
-  const preparedSubmission = prepareHomepageEnquirySubmission(answers);
+  const preparedSubmission = prepareHomepageEnquirySubmission(
+    answers,
+    GOOGLE_FORM.fields,
+  );
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     const form = event.currentTarget;
-    const submission = prepareHomepageEnquirySubmission({
-      ...answers,
-      email: emailRef.current?.value ?? answers.email,
-    });
+    const submission = prepareHomepageEnquirySubmission(
+      {
+        ...answers,
+        email: emailRef.current?.value ?? answers.email,
+      },
+      GOOGLE_FORM.fields,
+    );
 
     if (!form.checkValidity() || !submission) {
       event.preventDefault();
