@@ -1,0 +1,585 @@
+.page {
+  --services-background: #f5f5ef;
+  --services-green: #173f30;
+  --services-gold: #c4a05d;
+  --services-sage: #e2e8dd;
+  --services-border: #d4dcd0;
+  --services-description: #52645a;
+  --services-example: #365646;
+  background: var(--services-background);
+  color: var(--services-green);
+}
+
+.hero {
+  padding: 56px 0 42px;
+  text-align: center;
+}
+
+.heroInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.heroLabel {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 16px;
+  color: var(--services-gold);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .18em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.heroLabel span {
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+}
+
+.heroTitle {
+  display: grid;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(36px, 4vw, 42px);
+  font-weight: 600;
+  letter-spacing: -.035em;
+  line-height: 1.08;
+}
+
+.heroTitle span:last-child {
+  color: var(--services-gold);
+}
+
+.heroCopy {
+  max-width: 570px;
+  margin: 16px auto 0;
+  color: var(--services-description);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.scrollLink {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  margin-top: 13px;
+  border-radius: 50%;
+  color: var(--services-green);
+  text-decoration: none;
+}
+
+.scrollLink:hover,
+.scrollLink:focus-visible {
+  background: rgba(23, 63, 48, .07);
+}
+
+.servicesSection {
+  padding: 0 0 24px;
+}
+
+.serviceGrid {
+  display: grid;
+  gap: 18px;
+  scroll-margin-top: 100px;
+}
+
+.serviceCard {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+  border: 1px solid var(--services-border);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.serviceCardSage {
+  background: var(--services-sage);
+}
+
+.cardTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.serviceIcon,
+.compassIcon,
+.recommendationHeading > span {
+  width: 35px;
+  height: 35px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+}
+
+.serviceIcon {
+  background: #e8ede4;
+  color: var(--services-green);
+}
+
+.serviceCardSage .serviceIcon {
+  background: #d5dfd2;
+}
+
+.cardAccent {
+  width: 31px;
+  height: 1px;
+  margin-top: 7px;
+  background: var(--services-gold);
+}
+
+.serviceCard h2 {
+  margin: 18px 0 7px;
+  font-family: var(--sans);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -.025em;
+  line-height: 1.25;
+}
+
+.serviceCard > p {
+  margin-bottom: 0;
+  color: var(--services-description);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.cardDivider {
+  height: 1px;
+  margin: 18px 0 13px;
+  background: var(--services-border);
+}
+
+.serviceCard ul {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.serviceCard li {
+  position: relative;
+  padding-left: 13px;
+  color: var(--services-example);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.serviceCard li::before {
+  content: "";
+  position: absolute;
+  top: .62em;
+  left: 0;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--services-gold);
+}
+
+.recommender {
+  margin-top: 18px;
+  padding: 23px;
+  border: 1px solid var(--services-border);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.recommenderIntro {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.compassIcon {
+  background: #f5f2e9;
+  color: var(--services-gold);
+}
+
+.recommenderIntro h2 {
+  margin: 0 0 2px;
+  font-family: var(--sans);
+  font-size: 17px;
+  font-weight: 750;
+  letter-spacing: -.02em;
+  line-height: 1.35;
+}
+
+.recommenderIntro p {
+  margin: 0;
+  color: var(--services-description);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.selectWrap {
+  position: relative;
+  margin-top: 18px;
+}
+
+.selectWrap select {
+  width: 100%;
+  min-height: 46px;
+  appearance: none;
+  padding: 10px 42px 10px 13px;
+  border: 1px solid var(--services-border);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--services-green);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.selectWrap select:hover {
+  border-color: #b5c1b2;
+}
+
+.selectWrap > svg {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  color: var(--services-green);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.recommendationLive:empty {
+  display: none;
+}
+
+.recommendation {
+  margin-top: 20px;
+  padding-top: 19px;
+  border-top: 1px solid var(--services-border);
+}
+
+.recommendationLabel,
+.sectionLabel {
+  color: var(--services-gold);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .16em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.recommendationLabel {
+  margin-bottom: 13px;
+}
+
+.recommendationHeading {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+}
+
+.recommendationHeading > span {
+  background: #e8ede4;
+  color: var(--services-green);
+}
+
+.recommendationHeading h3 {
+  margin: 0 0 3px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.recommendationHeading p {
+  max-width: 720px;
+  margin: 0;
+  color: var(--services-description);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.recommendationTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 14px;
+  padding-left: 48px;
+}
+
+.recommendationTags span {
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: #f0f2ed;
+  color: var(--services-example);
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.recommendationActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 13px 18px;
+  margin-top: 17px;
+  padding-left: 48px;
+}
+
+.discussButton,
+.contactButton {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  background: var(--services-green);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.discussButton {
+  padding: 0 17px;
+}
+
+.discussButton:hover,
+.discussButton:focus-visible,
+.contactButton:hover,
+.contactButton:focus-visible {
+  background: #245541;
+}
+
+.examplesLink {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--services-green);
+  font-size: 12px;
+  font-weight: 800;
+  text-underline-offset: 4px;
+}
+
+.approach {
+  padding: 34px 0 44px;
+  background: var(--services-background);
+}
+
+.sectionLabel {
+  margin-bottom: 9px;
+}
+
+.sectionTitle {
+  margin: 0 0 30px;
+  font-family: var(--serif);
+  font-size: clamp(30px, 4vw, 38px);
+  font-weight: 600;
+  letter-spacing: -.035em;
+  line-height: 1.15;
+}
+
+.approachGrid {
+  display: grid;
+  gap: 30px;
+}
+
+.approachStep {
+  min-width: 0;
+}
+
+.approachTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--services-gold);
+}
+
+.approachTop span {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .15em;
+}
+
+.approachDivider {
+  height: 1px;
+  margin: 13px 0 16px;
+  background: var(--services-border);
+}
+
+.approachStep h3 {
+  margin: 0 0 7px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.approachStep p {
+  margin: 0;
+  color: var(--services-description);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.contactCta {
+  background: var(--services-background);
+}
+
+.contactCtaInner {
+  padding-top: 37px;
+  padding-bottom: 58px;
+  border-top: 1px solid var(--services-border);
+  text-align: center;
+}
+
+.contactCta h2 {
+  margin: 0 0 8px;
+  font-family: var(--serif);
+  font-size: 29px;
+  font-weight: 600;
+  letter-spacing: -.03em;
+  line-height: 1.2;
+}
+
+.contactCta p {
+  max-width: 560px;
+  margin: 0 auto;
+  color: var(--services-description);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.contactButton {
+  gap: 8px;
+  margin-top: 17px;
+  padding: 0 18px;
+}
+
+.contactButton svg {
+  color: var(--services-gold);
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (min-width: 680px) {
+  .serviceGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .serviceCard:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 760px) {
+  .approachGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 34px;
+  }
+}
+
+@media (min-width: 980px) {
+  .serviceGrid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .serviceCard {
+    grid-column: span 2;
+  }
+
+  .serviceCard:nth-child(4),
+  .serviceCard:nth-child(5) {
+    grid-column: span 3;
+  }
+}
+
+@media (max-width: 679px) {
+  .hero {
+    padding: 42px 0 32px;
+  }
+
+  .heroTitle {
+    font-size: clamp(28px, 8.5vw, 32px);
+  }
+
+  .heroCopy {
+    max-width: 340px;
+    font-size: 13px;
+  }
+
+  .servicesSection {
+    padding-bottom: 18px;
+  }
+
+  .serviceGrid {
+    gap: 14px;
+  }
+
+  .serviceCard {
+    padding: 18px;
+  }
+
+  .recommender {
+    margin-top: 14px;
+    padding: 18px;
+  }
+
+  .recommenderIntro {
+    align-items: flex-start;
+  }
+
+  .recommendationTags,
+  .recommendationActions {
+    padding-left: 0;
+  }
+
+  .recommendationActions {
+    align-items: stretch;
+  }
+
+  .discussButton,
+  .examplesLink {
+    width: 100%;
+  }
+
+  .examplesLink {
+    justify-content: center;
+  }
+
+  .approach {
+    padding: 30px 0 35px;
+  }
+
+  .sectionTitle {
+    margin-bottom: 25px;
+  }
+
+  .approachGrid {
+    gap: 25px;
+  }
+
+  .contactCtaInner {
+    padding-top: 31px;
+    padding-bottom: 45px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrollLink,
+  .discussButton,
+  .contactButton {
+    transition: none;
+  }
+}

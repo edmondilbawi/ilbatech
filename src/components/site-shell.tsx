@@ -21,7 +21,10 @@ export function Wordmark() {
         unoptimized
         aria-hidden="true"
       />
-      <span className="brand-word">ILBATECH</span>
+      <span className="brand-word">
+        <span className="brand-lead">{SITE.wordmark.lead}</span>
+        <span className="brand-accent">{SITE.wordmark.accent}</span>
+      </span>
     </a>
   );
 }
@@ -49,34 +52,42 @@ export function SectionEyebrow({ children }: { children: ReactNode }) {
   return <p className="eyebrow"><span />{children}</p>;
 }
 
-export function SiteHeader() {
+export function SiteHeader({
+  activePage,
+}: {
+  activePage?: "home" | "services" | "work" | "about" | "contact";
+} = {}) {
+  const themedPage = activePage === "services" || activePage === "work";
+
   return (
-    <header className="site-header">
+    <header className={themedPage ? `site-header site-header--${activePage}` : "site-header"}>
       <a href="#top" className="skip-link">
         Skip to main content
       </a>
       <div className="container nav">
         <Wordmark />
         <nav aria-label="Main navigation" className="desktop-nav">
-          <a href={getSitePath("/")}>Home</a>
-          <a href={getSitePath("/services")}>Services</a>
-          <a href={getSitePath("/work")}>Work</a>
-          <a href={getSitePath("/about")}>About Us</a>
-          <a href={getSitePath("/contact")}>Contact</a>
+          <a href={getSitePath("/")} aria-current={activePage === "home" ? "page" : undefined}>Home</a>
+          <a href={getSitePath("/services")} aria-current={activePage === "services" ? "page" : undefined}>Services</a>
+          <a href={getSitePath("/work")} aria-current={activePage === "work" ? "page" : undefined}>Work</a>
+          <a href={getSitePath("/about")} aria-current={activePage === "about" ? "page" : undefined}>About Us</a>
+          <a href={getSitePath("/contact")} aria-current={activePage === "contact" ? "page" : undefined}>Contact</a>
         </nav>
         <a className="nav-cta" href={getContactPath()}>
           Let&apos;s Talk
           <ChevronRight aria-hidden="true" size={16} />
         </a>
-        <MobileNavigation />
+        <MobileNavigation activePage={activePage} />
       </div>
     </header>
   );
 }
 
-export function SiteFooter() {
+export function SiteFooter({ page }: { page?: "services" | "work" } = {}) {
+  const themedPage = page === "services" || page === "work";
+
   return (
-    <footer>
+    <footer className={themedPage ? `site-footer site-footer--${page}` : "site-footer"}>
       <div className="container footer-grid">
         <div className="footer-brand">
           <Wordmark />
