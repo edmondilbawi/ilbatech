@@ -1,53 +1,24 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import {
-  ArrowRight,
-  Bot,
-  CheckCircle2,
-  Cloud,
-  Code2,
-  Headphones,
-  Mail,
-  MessageCircleMore,
-  PanelsTopLeft,
-  Phone,
-  Smartphone,
-  Store,
-  Workflow,
-} from "lucide-react";
-import { ContactForm } from "@/components/contact-form";
-import { Button, SectionEyebrow, SiteFooter, SiteHeader } from "@/components/site-shell";
+import { ArrowUpRight } from "lucide-react";
+import { HomepageEnquiry } from "@/components/homepage-enquiry";
+import { HomepageServices } from "@/components/homepage-services";
+import { HomepageWorkCarousel } from "@/components/homepage-work-carousel";
+import { SiteFooter, SiteHeader } from "@/components/site-shell";
 import { getSitePath, SITE } from "@/config/site";
-import { BUSINESS_SERVICES, V4_WORK } from "@/config/v4-content";
+import styles from "./home.module.css";
 
 export const metadata: Metadata = {
-  title: "Digital Solutions That Help Businesses Grow",
-  description:
-    "ILBATECH builds websites, custom business systems, mobile apps and AI automation tailored to how your business works.",
+  title: "Digital Solutions That Start With an Idea",
+  description: "ILBATECH helps people and businesses turn ideas and everyday challenges into practical digital solutions.",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Digital Solutions That Help Businesses Grow | ILBATECH",
-    description:
-      "Websites, custom business systems, mobile apps and AI automation built around your business.",
+    title: "Digital Solutions That Start With an Idea | ILBATECH",
+    description: "Practical portfolios, websites, business systems, mobile apps and automation shaped around your goals.",
     url: "/",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "ILBATECH — Digital solutions built around your business",
-      },
-    ],
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "ILBATECH — practical digital solutions" }],
   },
 };
-
-const serviceIcons = [PanelsTopLeft, Workflow, Smartphone, Bot, Headphones] as const;
-const explanationPoints = [
-  "Understand your needs",
-  "Build the right solution",
-  "Launch with confidence",
-  "Support your growth",
-] as const;
 
 const siteUrl = `${SITE.productionUrl}/`;
 const homepageStructuredData = {
@@ -70,122 +41,71 @@ export default function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homepageStructuredData).replace(/</g, "\\u003c") }} />
-      <SiteHeader />
-      <main id="top">
-        <section className="v4-hero">
-          <div className="container v4-hero-grid">
-            <div className="v4-hero-copy">
-              <SectionEyebrow>Technology made useful</SectionEyebrow>
-              <h1>Digital solutions that help businesses grow.</h1>
-              <p>We build websites, custom business systems, mobile apps and AI automation tailored to how your business works.</p>
-              <div className="hero-actions">
-                <Button href="/work">Explore Our Work</Button>
-                <Button href="#contact" variant="secondary">Tell Us What You Need</Button>
+      <SiteHeader activePage="home" />
+      <main id="top" className={styles.page}>
+        <section className={styles.hero} aria-labelledby="home-title">
+          <div className={`container ${styles.heroGrid}`}>
+            <div className={styles.heroCopy}>
+              <p className={styles.eyebrow}><span aria-hidden="true" />Welcome to ILBATECH</p>
+              <h1 id="home-title"><span>It starts with&nbsp;</span><span>an idea.</span></h1>
+              <span className={styles.headingRule} aria-hidden="true" />
+              <p className={styles.heroText}>We help people and businesses turn their ideas and everyday challenges into practical digital solutions.</p>
+              <div className={styles.heroActions}>
+                <a className={styles.primaryButton} href={getSitePath("/work")}>Explore our work <ArrowUpRight aria-hidden="true" /></a>
+                <a className={styles.outlineButton} href={getSitePath("/about")}>About us</a>
               </div>
             </div>
-
-            <div className="digital-ecosystem" aria-label="A connected website, custom business system and mobile app illustration" role="img">
-              <div className="ecosystem-orbit" aria-hidden="true" />
-              <div className="ecosystem-laptop">
-                <div className="ecosystem-bar"><i /><i /><i /></div>
-                <div className="ecosystem-screen">
-                  <span><PanelsTopLeft size={17} /> Business website</span>
-                  <div><b /><b /><b /></div>
-                </div>
-                <span className="ecosystem-base" />
-              </div>
-              <div className="ecosystem-phone"><Smartphone aria-hidden="true" size={26} /><span>Mobile</span></div>
-              <span className="ecosystem-node ecosystem-node--cloud"><Cloud size={20} /><i>Connected</i></span>
-              <span className="ecosystem-node ecosystem-node--store"><Store size={20} /><i>Commerce</i></span>
-              <span className="ecosystem-node ecosystem-node--flow"><Workflow size={20} /><i>Systems</i></span>
-              <span className="ecosystem-node ecosystem-node--code"><Code2 size={20} /><i>Web apps</i></span>
+            <div className={styles.heroPlaceholder}>
+              <Image
+                src="/images/home/hero-development.webp"
+                alt="Laptop and desktop monitor displaying programming code"
+                fill
+                preload
+                unoptimized
+                sizes="(max-width: 899px) calc(100vw - 32px), 400px"
+                className={styles.heroImage}
+              />
             </div>
           </div>
         </section>
 
-        <section className="v4-explanation section">
-          <div className="container">
-            <div className="v4-explanation-copy">
-              <SectionEyebrow>Business first</SectionEyebrow>
-              <h2>Technology built around your business.</h2>
-              <p>ILBATECH helps businesses turn everyday challenges into practical digital solutions. Whether you need a professional website, a system to manage your operations, a mobile application, or automation that saves your team time, we design the solution around the way your business actually works.</p>
-            </div>
-            <ul className="v4-explanation-points">
-              {explanationPoints.map((point) => <li key={point}><CheckCircle2 aria-hidden="true" size={21} />{point}</li>)}
-            </ul>
-          </div>
-        </section>
+        <HomepageServices />
 
-        <section id="services" className="v4-services section">
-          <div className="container">
-            <div className="v4-section-heading">
-              <SectionEyebrow>Services</SectionEyebrow>
-              <h2>Solutions for your business</h2>
-              <p>Clear, useful technology for the customer experience and the work behind it.</p>
+        <section className={styles.about} aria-labelledby="home-about-title">
+          <div className={`container ${styles.aboutGrid}`}>
+            <div className={styles.aboutPlaceholder}>
+              <Image
+                src="/images/home/about-analysis.webp"
+                alt="Designer sketching digital wireframes in a notebook beside a laptop"
+                fill
+                loading="lazy"
+                unoptimized
+                sizes="(max-width: 899px) calc(100vw - 32px), 43vw"
+                className={styles.aboutImage}
+              />
             </div>
-            <div className="v4-service-grid">
-              {BUSINESS_SERVICES.map((service, index) => {
-                const Icon = serviceIcons[index];
-                return <article className="v4-service-card" key={service.title}>
-                  <Icon aria-hidden="true" size={25} strokeWidth={1.5} />
-                  <h3>{service.title}</h3>
-                  <p>{service.description}</p>
-                  <a href={getSitePath(service.href)}>Learn more <ArrowRight aria-hidden="true" size={16} /></a>
-                </article>;
-              })}
+            <div className={styles.aboutCopy}>
+              <p className={styles.eyebrow}><span aria-hidden="true" />About Us</p>
+              <h2 id="home-about-title">Every business works differently.</h2>
+              <p>At ILBATECH, we take an analytical approach to understanding those differences and exploring how technology can help.</p>
+              <a className={styles.aboutButton} href={getSitePath("/about")}>About us <ArrowUpRight aria-hidden="true" /></a>
             </div>
           </div>
         </section>
 
-        <section id="work" className="v4-work section">
-          <div className="container">
-            <div className="v4-section-heading">
-              <SectionEyebrow>Featured work</SectionEyebrow>
-              <h2>Explore Our Work</h2>
-              <p>Open six working projects built around real business needs.</p>
+        <section className={styles.work} aria-labelledby="home-work-title">
+          <div className={`container ${styles.workGrid}`}>
+            <div className={styles.workCopy}>
+              <p className={styles.eyebrow}><span aria-hidden="true" />Our Work</p>
+              <h2 id="home-work-title">See our work <span>in action.</span></h2>
+              <p>Explore our interactive demos and experience different digital solutions for yourself.</p>
+              <a className={styles.lightButton} href={getSitePath("/work")}>Explore demos <ArrowUpRight aria-hidden="true" /></a>
             </div>
-            <div className="v4-work-grid">
-              {V4_WORK.map((project, index) => <article className={`v4-work-card v4-work-card--${project.type}`} key={project.title}>
-                <a className="v4-work-visual" href={getSitePath(project.href)} aria-label={`Explore ${project.title}`}>
-                  <Image
-                    src={project.image}
-                    alt={project.imageAlt}
-                    fill
-                    unoptimized
-                    sizes="(min-width: 920px) 31vw, (min-width: 680px) 47vw, 100vw"
-                  />
-                  <span className="v4-work-number">0{index + 1}</span>
-                </a>
-                <div>
-                  <span>ILBATECH project</span>
-                  <h3>{project.title}</h3>
-                  <p>{project.description}</p>
-                  <a href={getSitePath(project.href)}>Explore Project <ArrowRight aria-hidden="true" size={16} /></a>
-                </div>
-              </article>)}
-            </div>
+            <HomepageWorkCarousel />
           </div>
         </section>
 
-        <section id="contact" className="v4-contact section">
-          <div className="container v4-contact-heading">
-            <SectionEyebrow>Let&apos;s talk</SectionEyebrow>
-            <h2>Tell us what you need</h2>
-            <p>Have a project idea or need help improving your business? Fill out the form and we&apos;ll get back to you as soon as possible.</p>
-          </div>
-          <div className="container v4-contact-grid">
-            <div className="v4-contact-copy">
-              <h3>We&apos;re here to help your business grow.</h3>
-              <p>Whether you need a website, a system to manage your operations, a mobile app, or automation that saves time, we&apos;re ready to build the right solution for you.</p>
-              <div className="v4-contact-links">
-                <a href={`mailto:${SITE.email}`}><Mail aria-hidden="true" size={19} /><span><small>Email</small>{SITE.email}</span></a>
-                <a href={`tel:+${SITE.whatsappDigits}`}><Phone aria-hidden="true" size={19} /><span><small>Phone</small>{SITE.phoneDisplay}</span></a>
-                <a href={SITE.whatsappUrl} target="_blank" rel="noreferrer"><MessageCircleMore aria-hidden="true" size={19} /><span><small>WhatsApp</small>{SITE.phoneDisplay}</span></a>
-              </div>
-            </div>
-            <ContactForm />
-          </div>
-        </section>
+        <HomepageEnquiry />
       </main>
       <SiteFooter />
     </>
