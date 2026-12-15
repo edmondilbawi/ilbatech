@@ -5,10 +5,9 @@ import {
   HOMEPAGE_PROCESS_OPTIONS,
   HOMEPAGE_SOLUTIONS,
   prepareHomepageEnquirySubmission,
-  type HomepageEnquiryAnswers,
 } from "./homepage-enquiry-submission.ts";
 
-const VALID_ANSWERS: HomepageEnquiryAnswers = {
+const VALID_ANSWERS = {
   solution: HOMEPAGE_SOLUTIONS[4].label,
   process: HOMEPAGE_PROCESS_OPTIONS[2],
   details: "  Automate our manual reporting.\r\nKeep an approval step.  ",
@@ -16,8 +15,11 @@ const VALID_ANSWERS: HomepageEnquiryAnswers = {
   email: "  test.person@example.com  ",
 };
 
+const prepare = (answers) =>
+  prepareHomepageEnquirySubmission(answers, GOOGLE_FORM.fields);
+
 test("builds one normalized value for each of the six Google Form fields", () => {
-  const submission = prepareHomepageEnquirySubmission(VALID_ANSWERS);
+  const submission = prepare(VALID_ANSWERS);
 
   assert.ok(submission);
   assert.equal(submission.firstName, "Test");
@@ -35,14 +37,14 @@ test("builds one normalized value for each of the six Google Form fields", () =>
 
 test("maps every homepage solution to a service accepted by Google Forms", () => {
   for (const solution of HOMEPAGE_SOLUTIONS) {
-    const submission = prepareHomepageEnquirySubmission({
+    const submission = prepare({
       ...VALID_ANSWERS,
       solution: solution.label,
     });
 
     assert.ok(submission);
     assert.ok(
-      (GOOGLE_FORM.serviceOptions as readonly string[]).includes(
+      GOOGLE_FORM.serviceOptions.includes(
         submission.fields[GOOGLE_FORM.fields.service.entryId],
       ),
     );
@@ -50,7 +52,7 @@ test("maps every homepage solution to a service accepted by Google Forms", () =>
 });
 
 test("rejects missing, unknown, or invalid answers", () => {
-  const invalidAnswers: HomepageEnquiryAnswers[] = [
+  const invalidAnswers = [
     { ...VALID_ANSWERS, solution: "" },
     { ...VALID_ANSWERS, solution: "Unknown solution" },
     { ...VALID_ANSWERS, process: "" },
@@ -61,6 +63,6 @@ test("rejects missing, unknown, or invalid answers", () => {
   ];
 
   for (const answers of invalidAnswers) {
-    assert.equal(prepareHomepageEnquirySubmission(answers), null);
+    assert.equal(prepare(answers), null);
   }
 });

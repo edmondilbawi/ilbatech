@@ -1,5 +1,3 @@
-import { GOOGLE_FORM } from "../config/google-form.ts";
-
 export type HomepageEnquiryAnswers = {
   solution: string;
   process: string;
@@ -7,6 +5,11 @@ export type HomepageEnquiryAnswers = {
   name: string;
   email: string;
 };
+
+type GoogleFormFields = Record<
+  "fullName" | "email" | "company" | "service" | "project" | "additional",
+  { entryId: string }
+>;
 
 export const HOMEPAGE_SOLUTIONS = [
   { label: "A personal or business portfolio.", service: "Website Development" },
@@ -32,6 +35,7 @@ const emailIsValid = (email: string) =>
 
 export function prepareHomepageEnquirySubmission(
   answers: HomepageEnquiryAnswers,
+  googleFormFields: GoogleFormFields,
 ) {
   const solution = HOMEPAGE_SOLUTIONS.find(
     (option) => option.label === answers.solution,
@@ -50,13 +54,13 @@ export function prepareHomepageEnquirySubmission(
   return {
     firstName: name.split(" ")[0],
     fields: {
-      [GOOGLE_FORM.fields.fullName.entryId]: name,
-      [GOOGLE_FORM.fields.email.entryId]: email,
-      [GOOGLE_FORM.fields.company.entryId]: "Homepage enquiry",
-      [GOOGLE_FORM.fields.service.entryId]: solution.service,
-      [GOOGLE_FORM.fields.project.entryId]:
+      [googleFormFields.fullName.entryId]: name,
+      [googleFormFields.email.entryId]: email,
+      [googleFormFields.company.entryId]: "Homepage enquiry",
+      [googleFormFields.service.entryId]: solution.service,
+      [googleFormFields.project.entryId]:
         `Process stage: ${process}\n\nProject idea or challenge: ${details}`,
-      [GOOGLE_FORM.fields.additional.entryId]:
+      [googleFormFields.additional.entryId]:
         `Selected solution: ${solution.label}`,
     },
   };
